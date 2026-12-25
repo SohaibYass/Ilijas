@@ -1,6 +1,9 @@
 /* gallery: one viewing room on the same margins as the menu bar and the footer. The evening pictures hang in the forest */
 .gal .g-room,.gal .g-set{--g:var(--sand);--gf:var(--pine-800);--gg:linear-gradient(168deg,var(--sand),var(--stone))}.gal .g-room[data-k=evening],.gal .g-set[data-k=evening]{--g:var(--pine-800);--gf:var(--cream);--fc:var(--copper-l);--gg:linear-gradient(168deg,var(--pine-800),var(--pine-900))}
-.g-head{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem;padding:calc(var(--bar) + 1.3rem) var(--pad) 0;background:var(--cream)}.g-head h1{font-size:var(--h2)}
+.g-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.4rem;padding:calc(var(--bar) + .65rem) var(--pad) 0;background:var(--cream)}.g-head h1{font-size:var(--h2)}.g-head :is(.here,.g-tabs){grid-column:1/-1}
+/* which gallery: the plate of the estate picture on the home page (.f-sw), one level above the line of groups. The links are a full finger high, the light plate in them a little less */
+.g-two{--fc:var(--copper-l);display:flex;padding:0 .25rem;border-radius:var(--rb);background:var(--pine-800);color:var(--cream)}.g-two a{position:relative;z-index:0;display:flex;align-items:center;min-height:2.75rem;padding:0 .95rem;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;transition:color .25s}
+.g-two a::before{content:"";position:absolute;z-index:-1;inset:.25rem 0;border-radius:calc(var(--rb) - .25rem);transition:background .25s}.g-two [aria-current]{color:var(--ink)}.g-two [aria-current]::before{background:var(--cream)}@media(hover:hover){.g-two a:not([aria-current]):hover::before{background:var(--pine-700)}}
 .g-tabs{min-width:0}.g-tabs b{font-weight:450;font-size:.92em;font-variant-numeric:tabular-nums;opacity:.8}
 .g-room{background:var(--gg);color:var(--gf)}
 .g-tray{display:grid;gap:.5rem}.g-tray a{position:relative;display:block;min-height:0;border-radius:var(--r1);overflow:hidden;background:var(--pine-700)}.g-tray img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -34,7 +37,15 @@ html:not(.js) .g-set{background:var(--gg);color:var(--gf);padding:1.6rem var(--p
 .g-lab{grid-area:lab;display:flex;align-items:center;gap:.2rem 1.4rem;min-height:3.1rem}.g-num{order:-1;min-width:3.6em}.g-house{margin-inline-start:auto}
 .g-ctl{grid-area:ctl;align-items:center;container-type:inline-size}@container (max-width:18rem){.g-full svg{display:none}.g-ctl .g-full{padding:0 .3rem}.g-prev,.g-next{width:2.85rem}}.g-ctl .g-full{flex:1}
 }
-@media(min-width:1100px){.g-head{column-gap:2.5rem;grid-template-columns:auto auto;justify-content:space-between;align-items:end}.g-head h1{padding-bottom:.55rem}.gal{--hd:5.6rem}}
+@media(min-width:900px){.g-head{grid-template-columns:auto 1fr;column-gap:1.6rem}.g-two{justify-self:start}}
+@media(min-width:1100px) and (max-width:1159.98px){.gal{--hd:6.6rem}}
+@media(min-width:1160px){.g-head{padding-top:calc(var(--bar) + 1.3rem);grid-template-columns:auto auto 1fr;align-items:end}.g-head h1{padding-bottom:.55rem}.g-two{margin-bottom:.55rem}.g-head .g-tabs{grid-column:auto;justify-self:end}.gal{--hd:5.6rem}}
+@media(min-width:1160px) and (max-width:1239.98px){.g-head{column-gap:1rem}.g-two a{padding:0 .7rem}.g-tabs .sw{--sx:.55rem}}
+/* High Hills has seven groups and one line about the design: headline, plate and line above, the groups below them */
+.g-intro{grid-column:1/-1;font-size:min(1rem,(100vw - 2*var(--pad))*.0445);line-height:1.3;white-space:nowrap}
+@media(min-width:900px){.g-intro{grid-column:auto;font-size:var(--big)}.gal-h .g-head{grid-template-columns:auto auto 1fr;align-items:center}}
+@media(min-width:1160px){.gal-h .g-head{padding-top:calc(var(--bar) + .4rem);gap:.15rem 1.6rem}.gal-h .g-head h1{padding:0}.gal-h .g-two{margin:0}.gal-h .g-two a{padding:0 .95rem}.gal-h .g-head .g-tabs{grid-column:1/-1;justify-self:start}.gal-h .g-tabs .sw{--sx:.8rem}.gal-h{--hd:6.1rem}}
+@media(min-width:1160px) and (min-height:800px){.gal-h .g-head{padding-top:calc(var(--bar) + 1.3rem);row-gap:.4rem}}
 /* very high windows: the large picture runs from margin to margin, the small ones lie in one row under it */
 @media(min-width:1240px) and (min-height:1130px){
 .js .g-in{grid-template:"stage stage" auto "lab ctl" auto "sets sets" clamp(5.6rem,7vh,6.4rem)/minmax(0,1fr) 20rem}
@@ -43,7 +54,7 @@ html:not(.js) .g-set{background:var(--gg);color:var(--gf);padding:1.6rem var(--p
 /* a narrow column of buttons: a little less for the large picture */
 @media(min-width:900px) and (max-width:1160px){.js .g-in{grid-template-columns:min(73.5%,var(--s)*1.7778) minmax(0,1fr)}.g-ctl .g-full{padding:0 .8rem}}
 /* phone on its side: picture, buttons and small pictures on one screen */
-@media(min-width:560px) and (max-height:520px) and (orientation:landscape){.gal{--hd:3.4rem;--s:max(11rem,100svh - var(--bar) - var(--hd) - 1.5rem)}.g-head{padding-top:calc(var(--bar) + .3rem);gap:0}.g-head h1{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:560px) and (max-height:520px) and (orientation:landscape){.gal{--hd:3.4rem;--s:max(11rem,100svh - var(--bar) - var(--hd) - 1.5rem)}.g-head{padding-top:calc(var(--bar) + .1rem);grid-template-columns:auto minmax(0,1fr);align-items:end;gap:0 1.4rem}.g-two{margin-bottom:.2rem}.g-head .g-tabs{grid-column:auto}.g-head :is(h1,.g-intro){position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
 .js .g-room{--m:.3rem;padding:.7rem var(--pad)}.js .g-in{grid-template:"stage lab" auto "stage ctl" auto "stage sets" minmax(0,1fr)/min(66%,var(--s)*1.7778) minmax(0,1fr);gap:.5rem 1rem}
 .g-lab{display:grid;grid-template-columns:auto 1fr;align-content:start;align-items:baseline;gap:0 .8rem;min-height:0}.g-cap{grid-column:1/-1;font:600 1rem/1.35 var(--sans);letter-spacing:0}.g-num{min-width:0}.g-house{min-height:2.75rem;margin-inline-start:auto}.g-ctl button{height:2.75rem}
 .js .g-sets{container-type:normal;min-height:3.4rem}.js .g-set{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}.js .g-set[data-n] .g-tray{height:auto;grid-template-columns:repeat(auto-fill,minmax(4.3rem,1fr));grid-auto-rows:2.9rem}.js .g-set[data-n] .g-tray a{grid-column:auto}}
@@ -57,4 +68,6 @@ html:not(.js) .g-set{background:var(--gg);color:var(--gf);padding:1.6rem var(--p
 @media(min-width:600px) and (max-width:899.98px) and (orientation:portrait){.js .g-set[data-n="12"] .g-tray{grid-template-columns:repeat(4,1fr)}}
 /* narrow windows: the line of groups runs to both edges and scrolls */
 @media(max-width:1010px){.g-tabs .sw{margin-inline:calc(var(--pad)*-1);padding-inline:calc(var(--pad) - var(--sx));background-size:100% 1px}}
+@media(min-width:560px) and (max-width:1010px) and (max-height:520px) and (orientation:landscape){.g-tabs .sw{margin-inline-start:0;padding-inline-start:0}}
+@media(max-width:429.98px){.g-two a{padding:0 .65rem;font-size:.94rem}}@media(max-width:349.98px){.g-two a{padding:0 .45rem;font-size:.86rem}[dir=rtl] .g-head h1{font-size:1.4rem}}
 @media(max-width:359.98px){.g-full{padding:0 .7rem}.js .g-cap{font-size:.9rem;letter-spacing:-.01em}}

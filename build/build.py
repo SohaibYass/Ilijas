@@ -23,7 +23,7 @@ top,rest,hs,hp,gl=(part(x) for x in('home_top','home_rest','house','house_page',
 for l in(L(0),L(1)):
     d=l.dir
     page(d+'index.html',lambda:head(l,T['title'][l.i],T['desc'][l.i],'index.html','','home')+top.home_top(l)+rest.home_rest(l)+scene(l)+foot(l))
-    page(d+l.gal(),lambda:gl.gallery(l))
+    page(d+l.gal(),lambda:gl.gallery(l));page(d+l.hills(),lambda:gl.gallery(l,True))
     for t in 'ABC': page(d+l.page(t),lambda:hs.house(l,t))
     for m in hp.NOS: page(d+hp.page_of(m),lambda:hp.house_page(l,m))
     # the 404 page appears at any address (netlify.toml), so its links count from the start of the language

@@ -26,7 +26,7 @@ def strip(l):
     # picture, share of the row on a PC, part that stays in view
     P=(('timber-stone-5-terrace-view',1.45,'72% 50%'),('country-3-terrace',1,'78% 60%'),('lane-entrance',1.2,'74% 50%'))
     ph=''.join(f'<a href="{l.b}assets/img/{n}-2560.webp" data-zoom data-cap="{l.t(ALT[n])}" aria-label="{l("zoom")}: {l.t(ALT[n])}" style="--w:{w}">{img(l,n,"(min-width:900px) max(42vw,107vh), 125vw",alt="",pos=o)}<span aria-hidden="true">{l.t(ALT[n])}</span></a>' for n,w,o in P)
-    return f'''<section class="r-gal"><div class="r-gal-h"><h2 data-rise>{l('r_gal_h')}</h2><p>{l('view_p')}</p>{btn(l.gal(),l('open_gallery'),'btn-cream')}</div><div class="r-strip" data-set>{ph}</div></section>'''
+    return f'''<section class="r-gal"><div class="r-gal-h"><h2 data-rise>{l('r_gal_h')}</h2><p>{l('view_p')}</p><div class="r-gal-b">{btn(l.gal(),l('open_gallery'),'btn-cream')}{btn(l.hills(),l('g_hills'),'btn-line btn-dark')}</div></div><div class="r-strip" data-set>{ph}</div></section>'''
 def atlas(l):
     M=json.load(open(H+'/map/points.json'));p=M['p'];km=dict(M['km'],airport=18);sx,sy=[v/100 for v in M['size']];d=lambda k:f'{km[k]:.0f}\u00a0{l.km}';city=lambda ar,en:(ar,en)[l.i]
     # key, name, name on the flag, side the flag flies to, in the list? nearest first; the others are flags on the map

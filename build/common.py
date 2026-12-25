@@ -22,7 +22,7 @@ def caption(s,n):                                                            # w
     if n in C.CAP: return C.CAP[n]
     if s['plot'] is None: return C.ESTATE[n],s['en']
     t={v:k for k,v in W.items()}[n.rsplit('-',2)[0]];return f"{C.TYPE[t][0]}، {C.SHOTS.get(n.rsplit('-',1)[1],C.TYPE[t][0])}",s['en'].split(', ',1)[1].replace(': ',', ').replace('Glass gable','Glass Gable').replace('view from home','view from the house')
-ALT={web(s['file'][:-4]):caption(s,web(s['file'][:-4])) for s in SH}
+ALT={web(s['file'][:-4]):caption(s,web(s['file'][:-4])) for s in SH};ALT.update({'hills-'+n:c for n,c in C.HILLS.items()})
 class L:
     """one language: 0 Arabic (site/ar/, right to left), 1 English (site/). Texts are (ar, en) pairs, add new ones with T.update(key=('ar','en')) and write them with l('key'), or l.t(pair)"""
     def __init__(s,i): s.i=i;s.code=('ar','en')[i];s.b=('../','')[i];s.dir=('ar/','')[i];s.rtl=i==0;s.m2,s.m,s.km=(('م²','م','كم'),('m²','m','km'))[i];s.to=('en','ar')[i];s.toname=('English','العربية')[i]   # to, toname: the other language, for the language button
@@ -30,6 +30,7 @@ class L:
     def t(s,pair): return e(pair[s.i])
     def page(s,t): return C.PAGE[t]
     def gal(s): return 'gallery.html'
+    def hills(s): return 'high-hills.html'                                              # the second gallery
     def num(s,v): return f'{v:.1f}'
     def ltr(s,x): return f'<bdi dir="ltr">{x}</bdi>' if s.rtl else x                 # phone numbers, e-mail, measures, counters: never turned round in an Arabic line
     def other(s,page): return ('../','ar/')[s.i]+('index.html' if page=='404.html' else page)
@@ -101,7 +102,7 @@ def head(l,title,desc,page,cur='',body='',og='estate-aerial-west'):
     h='' if page=='index.html' else 'index.html';l.ct=('index.html' if lost else '')+'#contact';loc=('ar_AR','en_GB')
     on=lambda k,v='true':f' aria-current="{v}"' if k==cur else ''
     menu=''.join(f'<a href="{l.page(t)}"{" aria-current=page" if l.page(t)==page else ""}><span class="nav-p">{front(l,t,"(min-width:700px) 220px, 130px")}</span><span class="nav-t">{l.t(C.TYPE[t])}{ARROW}</span></a>' for t in 'ABC')
-    nav=f'''<div class="nav-h"><a class="nav-b" href="{h}#homes" data-n="homes"{on('homes')}>{l('nav_homes')}{DOWN}</a><div class="nav-m" id="nav-m">{menu}</div></div><a class="nav-b" href="{l.gal()}" data-n="gallery"{on('gallery','page')}>{l('nav_gallery')}</a><a class="nav-b nav-c" href="{l.ct}" data-n="contact">{l('nav_contact')}</a>'''
+    nav=f'''<div class="nav-h"><a class="nav-b" href="{h}#homes" data-n="homes"{on('homes')}>{l('nav_homes')}{DOWN}</a><div class="nav-m" id="nav-m">{menu}</div></div><a class="nav-b" href="{l.gal()}" data-n="gallery"{on('gallery','page' if page!=l.hills() else 'true')}>{l('nav_gallery')}</a><a class="nav-b nav-c" href="{l.ct}" data-n="contact">{l('nav_contact')}</a>'''
     return f'''<!DOCTYPE html>
 <html lang="{l.code}"{" dir=\"rtl\"" if l.rtl else ""}>
 <head>
@@ -139,7 +140,7 @@ def foot(l,k=None,n=None):
     wa,tel,mail=reach(l,k,n);row=''.join(f'<a href="{l.page(t)}">{front(l,t,f"(min-width:900px) {("34vw" if l.cur=="404.html" else "18vw")}, 34vw")}<span>{l.t(C.TYPE[t])}</span></a>' for t in 'ABC')
     return f'''</main>
 <footer class="foot"><div class="foot-top"><div class="foot-a"><p class="foot-b">{MARK}<span class="lat" translate="no">Ilijaš</span></p><p>{l('place')}</p></div><nav class="foot-row" aria-label="{l('nav_homes')}" style="grid-template-columns:{' '.join(f"{SK[k+'-front'][2]}fr" for k in 'abc')}">{row}</nav></div>
-<div class="foot-in"><nav class="foot-l" aria-label="{l('foot_nav')}"><a href="{l.gal()}">{l('nav_gallery')}</a><a href="{wa}" target="_blank" rel="noopener">{l('whatsapp')}</a><a href="{tel}">{l('call')}</a><a href="{mail}">{l('email')}</a><a href="{l.other(l.cur)}" lang="{l.to}" hreflang="{l.to}" dir="{('ltr','rtl')[l.i]}">{l.toname}</a></nav><p class="foot-c">{l.ltr('© 2026 '+e(J['company']))}</p><p class="foot-n">{l('note')}</p></div></footer>
+<div class="foot-in"><nav class="foot-l" aria-label="{l('foot_nav')}"><a href="{l.gal()}">{l('nav_gallery')}</a><a href="{l.hills()}">{l('g_hills')}</a><a href="{wa}" target="_blank" rel="noopener">{l('whatsapp')}</a><a href="{tel}">{l('call')}</a><a href="{mail}">{l('email')}</a><a href="{l.other(l.cur)}" lang="{l.to}" hreflang="{l.to}" dir="{('ltr','rtl')[l.i]}">{l.toname}</a></nav><p class="foot-c">{l.ltr('© 2026 '+e(J['company']))}</p><p class="foot-n">{l('note')}</p></div></footer>
 <dialog class="box" aria-label="{l('viewer')}"><div class="box-top"><p class="box-n" aria-live="polite"></p><p class="box-cap"></p><button class="box-x" type="button">{l('close')}</button></div><div class="box-m"><img alt=""><button class="box-p" type="button" aria-label="{l('prev')}">{ARROW}</button><button class="box-f" type="button" aria-label="{l('next')}">{ARROW}</button></div><div class="box-t"></div></dialog>
 <script src="{l.b}assets/js/gsap.min.js" defer></script><script src="{l.b}assets/js/ScrollTrigger.min.js" defer></script><script src="{l.b}assets/js/lenis.min.js" defer></script><script src="{l.b}assets/js/site.js" defer></script>
 </body></html>'''
