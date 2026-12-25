@@ -2,7 +2,8 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement,still=matchMedia('(prefers-reduced-motion: reduce)').matches,G=window.gsap,move=!still&&!!G&&!!window.ScrollTrigger,rtl=root.dir==='rtl',dr=rtl?-1:1; // dr: -1 where the lines run from right to left. Forward is then to the left: arrow keys, swipes and the way pictures come in
 if(!move)root.classList.add('still');
 let lenis=null;
-if(move){G.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});if(window.Lenis){lenis=new Lenis({lerp:.12});lenis.on('scroll',ScrollTrigger.update);G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0)}}
+if(move){G.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});if(window.Lenis){// turning the wheel round stops what is left of the old movement at once
+lenis=new Lenis({lerp:.12,virtualScroll:({deltaY:d})=>{if((lenis.targetScroll-lenis.animatedScroll)*d<0)lenis.targetScroll=lenis.animatedScroll;return true}});lenis.on('scroll',ScrollTrigger.update);G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0)}}
 // a strip that scrolls sideways puts one of its items in the middle, whichever way the strip runs
 const centre=(s,x,behavior)=>{const a=s.getBoundingClientRect(),b=x.getBoundingClientRect();s.scrollTo({left:s.scrollLeft+b.left-a.left-(a.width-b.width)/2,behavior})};
 // the language button is a choice that lasts: the home page asks for it before it sends anybody to /ar/ (common.py)
@@ -27,7 +28,9 @@ $$('.ct-h').forEach(h=>{const c=h.closest('.contact'),A=$$('button',h),wa=$('.ct
 const bar=$('.top'),NB=$$('.nav-b[data-n]',bar),mh=$('.nav-h',bar),mb=$('.nav-b',mh),mm=$('.nav-m',mh);
 {const base=NB.find(a=>a.hasAttribute('aria-current')),kind=base&&base.getAttribute('aria-current'),zones=[['homes',$('#homes')],['contact',$('#contact')]].filter(z=>z[1]),mark=a=>NB.forEach(x=>x===a?x.setAttribute('aria-current',x===base?kind:'true'):x.removeAttribute('aria-current'));
 if('IntersectionObserver'in window){const on=new Set,ob=new IntersectionObserver(es=>{es.forEach(e=>on[e.isIntersecting?'add':'delete'](e.target));const z=[...zones].reverse().find(z=>on.has(z[1]));mark(z?NB.find(a=>a.dataset.n===z[0]):base)},{rootMargin:'-49% 0px -49% 0px'});zones.forEach(z=>ob.observe(z[1]))}
-let open=false,pin=false,t=0,y0=0,since=0;const warm=()=>$$('img',mm).forEach(i=>i.loading='eager'),set=(v,p=false)=>{clearTimeout(t);if(v&&!open)y0=scrollY;open=v;pin=v&&p;mm.classList.toggle('on',v);mb.setAttribute('aria-expanded',v)};
+// under the open menu lies a clear sheet over the whole page: a tap beside the menu closes it and presses nothing else
+const sheet=document.createElement('div');sheet.className='nav-x';sheet.setAttribute('aria-hidden','true');bar.after(sheet);let off=0;
+let open=false,pin=false,t=0,y0=0,since=0;const warm=()=>$$('img',mm).forEach(i=>i.loading='eager'),set=(v,p=false)=>{clearTimeout(t);if(v&&!open)y0=scrollY;open=v;pin=v&&p;clearTimeout(off);v?sheet.classList.add('on'):off=setTimeout(()=>sheet.classList.remove('on'),350);mm.classList.toggle('on',v);mb.setAttribute('aria-expanded',v)};
 mb.setAttribute('role','button');mb.setAttribute('aria-controls','nav-m');set(false);
 addEventListener('load',()=>(window.requestIdleCallback||setTimeout)(warm,{timeout:6000}));
 mh.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){clearTimeout(t);open||set(true)}});mh.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pin)t=setTimeout(()=>set(false),220)});

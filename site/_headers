@@ -1,0 +1,18 @@
+/assets/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/finder/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/flight2/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/img/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/js/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/map/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/sketch/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/turn/*
+  Cache-Control: public, max-age=31536000, immutable

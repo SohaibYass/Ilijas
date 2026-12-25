@@ -19,9 +19,9 @@ def gallery(l):
     big=f'<div class="g-l"><img src="{f0}420.webp" alt="" width="2560" height="1440"><img src="{f0}1440.webp" srcset="{f0}800.webp 800w, {f0}1440.webp 1440w, {f0}2560.webp 2560w" sizes="(min-width:900px) 72vw, 100vw" width="2560" height="1440" alt="{c0}" fetchpriority="high"></div>'
     exp='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500V4h5.500M14.500 4H20v5.500M20 14.500V20h-5.500M9.500 20H4v-5.500"/></svg>'
     return head(l,f"{T['gallery_h'][l.i]} | {l('map_us')}",C.DESC['gallery'][l.i],l.gal(),'gallery','gal')+f'''
-<div class="g-head">{here()}<h1>{l('gallery_h')}</h1><nav class="g-tabs" aria-label="{l('g_groups')}"><div class="sw">{tabs}</div></nav></div>
+<div class="g-head">{here(l)}<h1>{l('gallery_h')}</h1><nav class="g-tabs" aria-label="{l('g_groups')}"><div class="sw">{tabs}</div></nav></div>
 <div class="g-room" id="room" data-k="air" data-say="{l('g_say')}"><div class="g-in">
-<a class="g-stage" href="{f0}2560.webp"><span class="g-pic">{big}</span></a>
+<a class="g-stage" href="{f0}2560.webp" aria-label="{l('g_full')}"><span class="g-pic">{big}</span></a>
 <div class="g-lab"><p class="g-cap">{c0}</p><p class="g-num" aria-hidden="true">1 / {len(CH[0][2])}</p><a class="g-house" href="{l.page('A')}" hidden>{l('see_home')}</a><p class="sr" role="status"></p></div>
 <div class="g-ctl"><button class="g-prev" type="button" aria-label="{l('prev')}">{ARROW}</button><button class="g-next" type="button" aria-label="{l('next')}">{ARROW}</button><button class="g-full" type="button">{exp}<span>{l('g_full')}</span></button></div>
 <div class="g-sets">{sets}</div>

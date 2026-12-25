@@ -1,10 +1,10 @@
 """Home page, below the houses: materials on a real house, map, way into the gallery, questions. The evening with the contact is scene() in common.py"""
 from common import *
 T.update(
-r_mat_h=('ممَّ تُبنى المنازل','What the houses are made of'),r_mat_p=('الحجر في القاعدة، والخشب على الجدران، وألواح التسقيف أو القرميد الفخاري على السقف.','Stone at the base, timber on the walls, shingle or clay tiles on the roof.'),r_mat_l=('اختاروا مادة','Choose a material'),
+r_mat_h=('ممَّ تُبنى المنازل','What the houses are made of'),r_mat_p=('الحجر في القاعدة، والخشب أو الطلاء الفاتح على الجدران، وألواح التسقيف أو القرميد الفخاري على السقف.','Stone at the base, timber or pale render on the walls, shingle or clay tiles on the roof.'),r_mat_l=('اختاروا مادة','Choose a material'),
 r_gal_h=('تجوّلوا في المجمّع','Walk around the estate'),
-map_alt=('البوسنة والهرسك من الجو: الجبال والغابات والأنهار بألوانها الحقيقية، والمدن الرئيسية، ومنازل إلياش الثلاثة شمال غرب سراييفو','Bosnia and Herzegovina from the air: mountains, forests and rivers in their real colours, the main cities and the three houses of Ilijaš north-west of Sarajevo'),
-r_far=('المسافة من إلياش','Distance from Ilijaš'),r_sea=('نيوم، ساحل البوسنة','Neum, coast'),r_air=('مطار سراييفو','Sarajevo Airport'),r_airs=('المطار','Airport'),
+map_alt=('البوسنة والهرسك من الجو: الجبال والغابات والأنهار بألوانها الحقيقية، والمدن الرئيسية، وثلاثة منازل ترمز إلى موقع المجمّع شمال غرب سراييفو','Bosnia and Herzegovina from the air: mountains, forests and rivers in their real colours, the main cities and three small houses marking the estate north-west of Sarajevo'),
+r_far=('المسافة من إلياش','Distance from Ilijaš'),r_sea=('نيوم البوسنية، على الساحل','Neum, coast'),r_air=('مطار سراييفو','Sarajevo Airport'),r_airs=('المطار','Airport'),
 r_src=('مصادر الخريطة','Map sources'),
 r_src_t=('الارتفاعات مُبالَغ فيها للتوضيح، والمنازل والمدن مرسومة أكبر من حجمها الفعلي. {0}. التضاريس: Mapzen وEU-DEM (Copernicus). صور الأقمار الصناعية: {1} من EOX IT Services GmbH (تتضمّن بيانات معدّلة من Copernicus Sentinel لعام 2016)، {2}.','Heights are exaggerated, and houses and cities are drawn larger than life. {0}. Terrain: Mapzen, EU-DEM (Copernicus). Imagery: {1} by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016), {2}.'),
 r_osm=('© مساهمو OpenStreetMap','© OpenStreetMap contributors'),
@@ -13,8 +13,8 @@ r_faq_h=('أسئلة وأجوبة','Questions and answers'))
 MPIC='detail-porch'
 MATS=(('clay',('القرميد','Clay tiles'),('سقف المنزل الريفي، بتدرّجات من البرتقالي إلى الأحمر الداكن.','The roof of the Country house, from orange to deep red.'),(7.5,14.5,'r')),
 ('larch',('الخشب','Timber'),('الكسوة والأعمدة والأبواب والمصاريع بلون دافئ، مع إبقاء عروق الخشب ظاهرة.','Cladding, posts, doors and shutters in a warm tone, with the grain left visible.'),(47.6,65,'r')),
-('stone',('الحجر','Fieldstone'),('قاعدة المنزل ودعامات رواق المدخل، من حجر طبيعي مستدير الحواف.','The base of the house and the porch piers, in rounded natural stone.'),(38.3,48.5,'l')),
-('roof',('ألواح التسقيف','Shingle'),('ألواح رمادية على منزل الخشب والحجر ومنزل الواجهة الزجاجية. وتقي حواف السقف العريضة الخشبَ من المطر.','Grey shingles on the Timber & Stone and Glass Gable houses. Wide eaves keep the rain off the timber.'),None))
+('stone',('الحجر','Fieldstone'),('قاعدة المنزل ودعامات رواق المدخل، من حجر طبيعي مستدير الحواف.','The base of the house and the porch piers, in rounded natural stone.'),(36.1,58,'l')),
+('roof',('ألواح التسقيف','Shingle'),('ألواح رمادية على سقفَي منزل الخشب والحجر ومنزل الواجهة الزجاجية. وتقي حواف السقف العريضة الخشبَ من المطر.','Grey shingles on the Timber & Stone and Glass Gable houses. Wide eaves keep the rain off the timber.'),None))
 def mats(l):
     pt=''.join(f'<button class="r-pt {p[2]}" type="button" data-m="{n}" aria-pressed="{str(i==0).lower()}" style="left:{p[0]}%;top:{p[1]}%"><i aria-hidden="true"></i><span>{l.t(h)}</span></button>' for i,(n,h,_,p) in enumerate(MATS) if p)
     pic=lambda n,z:f'<img src="{l.b}assets/img/mat-{n}.webp" width="900" height="1200" alt="" loading="lazy" decoding="async">'
@@ -30,7 +30,7 @@ def strip(l):
 def atlas(l):
     M=json.load(open(H+'/map/points.json'));p=M['p'];km=dict(M['km'],airport=18);sx,sy=[v/100 for v in M['size']];d=lambda k:f'{km[k]:.0f}\u00a0{l.km}';city=lambda ar,en:(ar,en)[l.i]
     # key, name, name on the flag, side the flag flies to, in the list? nearest first; the others are flags on the map
-    R=(('airport',l('r_air'),l('r_airs'),'r',1),*((k,city(*c),city(*c),w,n) for k,c,w,n in(('sarajevo',('سراييفو','Sarajevo'),'r',1),('zenica',('زينيتسا','Zenica'),'l',1),('tuzla',('توزلا','Tuzla'),'r',1),('mostar',('موستار','Mostar'),'l',1))),('neum',l('r_sea'),city('نيوم','Neum'),'l',1),*((k,city(*c),city(*c),'r',0) for k,c in(('banjaluka',('بانيا لوكا','Banja Luka')),('trebinje',('تريبينيه','Trebinje')),('bihac',('بيهاتش','Bihać')))))
+    R=(('airport',l('r_air'),l('r_airs'),'r',1),*((k,city(*c),city(*c),w,n) for k,c,w,n in(('sarajevo',('سراييفو','Sarajevo'),'r',1),('zenica',('زينيتسا','Zenica'),'l',1),('tuzla',('توزلا','Tuzla'),'r',1),('mostar',('موستار','Mostar'),'l',1))),('neum',l('r_sea'),city('نيوم البوسنية','Neum'),'l',1),*((k,city(*c),city(*c),'r',0) for k,c in(('banjaluka',('بانيا لوكا','Banja Luka')),('trebinje',('تريبينيه','Trebinje')),('bihac',('بيهاتش','Bihać')))))
     s=p['site'];at=dict(p,sarajevo=[69,44.4],airport=[65.6,46.6])                # the airport from its coordinates, 43.825 N 18.332 E
     def line(k):                                                             # from the edge of the estate to the city
         cx,cy=61.9,39.4;x,y=at[k];dx,dy=x-cx,y-cy;t=min(.9,((dx/7.6)**2+(dy/5.6)**2)**-.5);u,v=(65.2,42.4) if k=='sarajevo' else (63.2,42.8) if k=='airport' else (cx+dx*t,cy+dy*t);a=[u*sx,v*sy,x*sx,y*sy]

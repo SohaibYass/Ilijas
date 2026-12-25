@@ -1,0 +1,9 @@
+# Netlify serves the finished folder as it is: nothing is built there. Caching and old addresses are in site/_headers and site/_redirects, which Cloudflare Pages reads too.
+[build]
+  publish = "site"
+
+# an address that does not exist in Arabic gets the Arabic page for it (everywhere else Netlify shows site/404.html by itself)
+[[redirects]]
+  from = "/ar/*"
+  to = "/ar/404.html"
+  status = 404
