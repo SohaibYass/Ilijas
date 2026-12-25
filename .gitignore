@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.wrangler/
+node_modules/
+# working notes, only on the PC
+/BRIEF.md
+/DESIGN.md
+/QA.md
+/qa/
+/preview/
