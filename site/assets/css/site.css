@@ -442,7 +442,8 @@ a[hreflang=ar]{font-family:"Ilijas Button",var(--sans)}
 /* narrowest phones: distances in two even lines */
 @media(max-width:359px){.r-far{column-gap:.9rem}.r-far button{font-size:.88rem;line-height:1.3;padding-block:.35rem}}
 /* the texts of the flight */
-.js .t-say,.js .t-open{transition:opacity .3s,visibility .3s,transform .5s var(--out)}.js .t-veil{transition:opacity .4s}
+/* the words stand still: the old ones are gone before the new ones come, never two on top of each other */
+.js .t-say,.js .t-open{transition:opacity .12s linear,visibility 0s .12s;will-change:opacity}.js :is(.t-say,.t-open).in{transition:opacity .4s ease-out .14s,visibility 0s}.js .t-veil{transition:opacity .4s}
 /* the numbers on the narrowest phones */
 @media(max-width:374px) and (orientation:portrait){.f-homes{--w:100vw}.f-pin b{min-width:1.6rem;height:1.6rem;font-size:.88rem}.f-pin{--st:.55rem}}
 /* phones: swiping a picture past its end never leaves the page */
