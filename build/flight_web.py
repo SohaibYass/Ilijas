@@ -37,7 +37,7 @@ def go(a):
     put(n,cv2.resize(g,s,interpolation=cv2.INTER_AREA),q);put(n+'x',g,82)
     if i==0:put('poster',cv2.resize(g,BIG[k],interpolation=cv2.INTER_AREA),84)
 if __name__=='__main__':
-    J=H+'/flight.json';old=json.load(open(J)) if os.path.exists(J) else {};F={'sources':{},'mix':1}
+    J=H+'/flight.json';old=json.load(open(J)) if os.path.exists(J) else {};F={'sources':{}}
     miss=[os.path.basename(src(k,i)) for k in KS for i in range(N) if not os.path.exists(src(k,i))]
     if miss:sys.exit(f'{len(miss)} renders are missing ({", ".join(miss[:4])} ...). Nothing was changed; wait for the render and run again.')
     if time.time()-max(os.path.getmtime(src(k,i)) for k in KS for i in[*range(N),*half(k)])<60:sys.exit('A render was written less than a minute ago. Nothing was changed; wait until the render is finished and run again.')
@@ -49,7 +49,7 @@ if __name__=='__main__':
             F[k]=old[k] if same else pick([0]+(lambda g:list(p.map(flow,zip(g,g[1:]))))(list(p.map(grey,[(k,i) for i in range(N)]))),*SZ[k][2:])
             if not same:F[k]=sorted(F[k]+[a+.5 for a,b in zip(F[k],F[k][1:]) if b-a==1 and a+.5 in half(k)])
             if not same or F[k]!=old[k] or 'p'+k not in old:
-                gs=list(p.map(grey,[(k,i) for i in F[k]]));D=list(p.map(way,zip(gs,gs[1:])));m=np.cumsum([0]+[max(d[0],1e-4)**.5 for d in D]);F['p'+k]=[round(float(v),4) for v in m/m[-1]];F['t'+k]=[v for d in D for v in d[1]]
+                gs=list(p.map(grey,[(k,i) for i in F[k]]));D=list(p.map(way,zip(gs,gs[1:])));m=np.cumsum([0]+[max(d[0],1e-4) for d in D]);F['p'+k]=[round(float(v),4) for v in m/m[-1]];F['t'+k]=[v for d in D for v in d[1]]
             else:F['p'+k],F['t'+k]=old['p'+k],old['t'+k]
             keep={'poster.webp'}|{f'{nm(i)}{x}.webp' for i in F[k] for x in('','x')};have=set(os.listdir(d))
             todo=[i for i in F[k] if not same or not {nm(i)+'.webp',nm(i)+'x.webp'}<=have or(i==0 and 'poster.webp' not in have)];list(p.map(go,[(k,i) for i in todo]))
