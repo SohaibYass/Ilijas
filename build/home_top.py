@@ -1,8 +1,8 @@
 """Home page, top: the estate, the flight down to a front door, and the three houses on one stage"""
 from common import *
 T.update(
-t_homes_p=('Trinaest kuća u tri dizajna, svaka s vlastitim vrtom.','Thirteen houses in three designs, each with its own garden.'),
-t_pick=('Odaberite kuću','Choose a house'),t_area=('na jednoj etaži','on one level'))
+t_homes_p=('ثلاثة عشر منزلًا بثلاثة تصاميم، ولكلّ منزل حديقته الخاصة.','Thirteen houses in three designs, each with its own garden.'),
+t_pick=('اختاروا منزلًا','Choose a house'),t_area=('في طابق واحد','on one level'))
 # the picture of each house on the stage, and the point that stays in view when it is cropped
 PIC={'A':('timber-stone-5-front',(.50,.52)),'B':('country-2-front',(.505,.5)),'C':('glass-gable-1-garden',(.51,.6))}
 # texts over the flight: from, to on wide screens, from, to on upright ones (places on the camera path, 0 to 180), headline, line
@@ -19,7 +19,7 @@ def home_top(l):
     def house(t):
         n,(x,_)=PIC[t];on=' on' if t=='A' else ''
         return f'''<article class="t-house"><div class="t-fig{on}" style="--x:{x*100:g}%;--m:{mini(n)}">{img(l,n,'(min-width:600px) and (orientation:landscape) min(88vw,165vh), max(118vw,61vh)','t-pic')}</div>
-<div class="t-txt{on}" id="t-txt-{t}"><h3>{l.t(C.TYPE[t])}</h3><p>{l.t(C.SHORT[t])}</p><div class="t-go">{btn(l.page(t),l('see_home'))}<p class="t-m2"><strong>55 m²</strong> {l('t_area')}</p></div></div></article>'''
+<div class="t-txt{on}" id="t-txt-{t}"><h3>{l.t(C.TYPE[t])}</h3><p>{l.t(C.SHORT[t])}</p><div class="t-go">{btn(l.page(t),l('see_home'))}<p class="t-m2"><strong>55 {l.m2}</strong> {l('t_area')}</p></div></div></article>'''
     return f'''<section class="flight" data-flight="{b}assets/flight2/" data-v="{FRAMES["v"]}" data-w="{json.dumps(FRAMES["w"],separators=(",",":"))}" data-h="{json.dumps(FRAMES["h"],separators=(",",":"))}" aria-label="{l.t(ALT['estate-aerial-east'])}"><div class="stage"><div class="t-cam" style="--mw:url(data:image/webp;base64,{FRAMES["mini_w"]});--mh:url(data:image/webp;base64,{FRAMES["mini_h"]})">
 <picture><source media="(orientation:portrait)" srcset="{b}assets/flight2/h/poster.webp?{FRAMES["v"]} 1080w, {b}assets/flight2/h/000x.webp?{FRAMES["v"]} 1296w" sizes="max(100vw,57vh)"><img class="t-poster" src="{b}assets/flight2/w/poster.webp?{FRAMES["v"]}" srcset="{b}assets/flight2/w/poster.webp?{FRAMES["v"]} 1920w, {b}assets/flight2/w/000x.webp?{FRAMES["v"]} 2560w" sizes="max(100vw,178vh)" alt="{l.t(ALT['estate-aerial-east'])}" fetchpriority="high" decoding="sync" width="1920" height="1080"></picture><canvas class="t-fly" aria-hidden="true"></canvas><img class="t-sharp" alt="" aria-hidden="true"></div><div class="t-veil" aria-hidden="true"></div>{ARRIVE}
 <div class="t-open">{here()}<h1><span>{e(' '.join(h1[:cut]))}</span> <span>{e(' '.join(h1[cut:]))}</span></h1><div class="t-open-b"><p>{l('lead')}</p>{btn('#homes',l('cta'),'btn-cream')}</div></div>

@@ -1,6 +1,6 @@
 # Ilijaš
 
-Website of the Ilijaš estate: 13 homes near Ilijaš, Bosnia and Herzegovina. Bosnian at `/`, English at `/en/`.
+Website of the Ilijaš estate: 13 homes near Ilijaš, Bosnia and Herzegovina. English at `/`, Arabic (right to left) at `/ar/`.
 
 Online: https://ilijas.pages.dev
 

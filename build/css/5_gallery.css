@@ -13,14 +13,14 @@ html:not(.js) .g-set{background:var(--gg);color:var(--gf);padding:1.6rem var(--p
 .g-stage{display:block;position:relative;color:inherit;cursor:zoom-in;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
 .g-pic{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--g)}
 .g-l{position:absolute;inset:0;overflow:hidden;background:var(--g)}.g-l img{position:absolute;inset:0;width:100%;height:100%;-webkit-user-drag:none}
-.g-pic::after{content:"";position:absolute;left:0;bottom:0;width:30%;height:4px;background:var(--cream);opacity:0;pointer-events:none}.g-pic.wait::after{opacity:1;animation:gwait 1.1s linear infinite}@keyframes gwait{from{transform:translateX(-100%)}to{transform:translateX(334%)}}
+.g-pic::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:30%;height:4px;background:var(--cream);opacity:0;pointer-events:none}.g-pic.wait::after{opacity:1;animation:gwait 1.1s linear infinite}@keyframes gwait{from{transform:translateX(calc(var(--dir)*-100%))}to{transform:translateX(calc(var(--dir)*334%))}}
 .g-cap{font:420 var(--h3)/1.12 var(--serif);letter-spacing:-.02em;text-wrap:balance}.g-num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .g-house{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:600;text-underline-offset:.35em;text-decoration-thickness:1px;white-space:nowrap}
 .g-ctl{display:flex;gap:.4rem}.g-ctl button{display:flex;flex:none;align-items:center;justify-content:center;gap:.6rem;height:3.1rem;border-radius:var(--rb);font-weight:600;white-space:nowrap;transition:scale .2s var(--out)}.g-ctl button:active{scale:.95}
 .g-ctl svg{flex:none;width:1.4rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:translate .3s var(--out)}
 .g-prev,.g-next{width:3.6rem;background:var(--gf);color:var(--g)}.g-prev svg{transform:scaleX(-1)}.g-full{padding:0 1.1rem;box-shadow:inset 0 0 0 1.5px currentColor}
 .g-tray [aria-current]::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px var(--gf),inset 0 0 0 5px var(--g)}
-@media(hover:hover){.g-tray img{transition:scale .5s var(--out)}.g-tray a:hover img{scale:1.07}.g-prev:hover svg{translate:-.25rem 0}.g-next:hover svg{translate:.25rem 0}.g-full:hover{background:var(--gf);color:var(--g)}}
+@media(hover:hover){.g-tray img{transition:scale .5s var(--out)}.g-tray a:hover img{scale:1.07}.g-prev:hover svg{translate:calc(var(--dir)*-.25rem) 0}.g-next:hover svg{translate:calc(var(--dir)*.25rem) 0}.g-full:hover{background:var(--gf);color:var(--g)}}
 /* side by side: the small pictures end level with the large one. Everything is sized from the window height, so the room is one screen */
 @media(min-width:900px),(min-width:600px) and (orientation:landscape){
 .gal{--hd:8.6rem;--s:max(15rem,100svh - var(--bar) - var(--hd) - 6.8rem)}
@@ -31,7 +31,7 @@ html:not(.js) .g-set{background:var(--gg);color:var(--gf);padding:1.6rem var(--p
 .js .g-set[data-n="3"] a,.js .g-set[data-n="6"] a:is(:first-child,:last-child){grid-column:span 2}
 @container (min-aspect-ratio:4/5){.js .g-set[data-n="12"] .g-tray{grid-template-columns:repeat(3,minmax(0,1fr))}.js .g-set[data-n="6"] a:last-child,.js .g-set[data-n="6"] a:first-child,.js .g-set[data-n="3"] a+a{grid-column:auto}}
 @container (min-aspect-ratio:3/2){.js .g-set[data-n="12"] .g-tray{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.g-lab{grid-area:lab;display:flex;align-items:center;gap:.2rem 1.4rem;min-height:3.1rem}.g-num{order:-1;min-width:3.6em}.g-house{margin-left:auto}
+.g-lab{grid-area:lab;display:flex;align-items:center;gap:.2rem 1.4rem;min-height:3.1rem}.g-num{order:-1;min-width:3.6em}.g-house{margin-inline-start:auto}
 .g-ctl{grid-area:ctl;align-items:center;container-type:inline-size}@container (max-width:18rem){.g-full svg{display:none}.g-ctl .g-full{padding:0 .3rem}.g-prev,.g-next{width:2.85rem}}.g-ctl .g-full{flex:1}
 }
 @media(min-width:1100px){.g-head{column-gap:2.5rem;grid-template-columns:auto auto;justify-content:space-between;align-items:end}.g-head h1{padding-bottom:.55rem}.gal{--hd:5.6rem}}
@@ -45,13 +45,13 @@ html:not(.js) .g-set{background:var(--gg);color:var(--gf);padding:1.6rem var(--p
 /* phone on its side: picture, buttons and small pictures on one screen */
 @media(min-width:560px) and (max-height:520px) and (orientation:landscape){.gal{--hd:3.4rem;--s:max(11rem,100svh - var(--bar) - var(--hd) - 1.5rem)}.g-head{padding-top:calc(var(--bar) + .3rem);gap:0}.g-head h1{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
 .js .g-room{--m:.3rem;padding:.7rem var(--pad)}.js .g-in{grid-template:"stage lab" auto "stage ctl" auto "stage sets" minmax(0,1fr)/min(66%,var(--s)*1.7778) minmax(0,1fr);gap:.5rem 1rem}
-.g-lab{display:grid;grid-template-columns:auto 1fr;align-content:start;align-items:baseline;gap:0 .8rem;min-height:0}.g-cap{grid-column:1/-1;font:600 1rem/1.35 var(--sans);letter-spacing:0}.g-num{min-width:0}.g-house{min-height:2.75rem;margin-left:auto}.g-ctl button{height:2.75rem}
+.g-lab{display:grid;grid-template-columns:auto 1fr;align-content:start;align-items:baseline;gap:0 .8rem;min-height:0}.g-cap{grid-column:1/-1;font:600 1rem/1.35 var(--sans);letter-spacing:0}.g-num{min-width:0}.g-house{min-height:2.75rem;margin-inline-start:auto}.g-ctl button{height:2.75rem}
 .js .g-sets{container-type:normal;min-height:3.4rem}.js .g-set{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}.js .g-set[data-n] .g-tray{height:auto;grid-template-columns:repeat(auto-fill,minmax(4.3rem,1fr));grid-auto-rows:2.9rem}.js .g-set[data-n] .g-tray a{grid-column:auto}}
 @media(min-width:560px) and (max-width:760px) and (max-height:520px) and (orientation:landscape){.js .g-in{grid-template-columns:min(64%,var(--s)*1.7778) minmax(0,1fr)}}
 /* stacked: phone and upright tablet. The large picture stays in view while you look through the small ones */
 @media(max-width:599.98px) and (orientation:portrait),(max-width:559.98px),(max-width:899.98px) and (orientation:portrait){
 .js .g-in{grid-template-columns:minmax(0,1fr);padding-bottom:1.4rem}.js .g-stage{position:sticky;top:var(--bar);z-index:2}
-.js .g-lab{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 1rem;padding:.8rem var(--pad) .2rem}/* the longest caption fits on one line */.g-cap{grid-column:1/-1;font-size:min(var(--h3),(100vw - 2*var(--pad))*.055)}/* counter and way to the house share one line that is always there: the arrows never move */.g-num{min-height:2.75rem;display:flex;align-items:center}.g-house{justify-self:end}.g-ctl{flex-wrap:wrap;padding:0 var(--pad) 1rem}.js.big-text .g-cap{font-size:1.2rem}.g-full{margin-left:auto}
+.js .g-lab{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 1rem;padding:.8rem var(--pad) .2rem}/* the longest caption fits on one line */.g-cap{grid-column:1/-1;font-size:min(var(--h3),(100vw - 2*var(--pad))*.055)}/* counter and way to the house share one line that is always there: the arrows never move */.g-num{min-height:2.75rem;display:flex;align-items:center}.g-house{justify-self:end}.g-ctl{flex-wrap:wrap;padding:0 var(--pad) 1rem}.js.big-text .g-cap{font-size:1.2rem}.g-full{margin-inline-start:auto}
 .js .g-tray{padding:0 var(--pad);grid-template-columns:repeat(3,1fr)}.js .g-tray a{aspect-ratio:3/2}
 }
 @media(min-width:600px) and (max-width:899.98px) and (orientation:portrait){.js .g-set[data-n="12"] .g-tray{grid-template-columns:repeat(4,1fr)}}

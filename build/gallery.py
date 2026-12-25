@@ -2,7 +2,7 @@
 Which pictures and in which order: pictures.py. Without JavaScript the same markup is a compact list of all groups."""
 from common import *
 from pictures import GALLERY
-T.update(g_full=('Cijeli ekran','Full screen'),g_groups=('Grupe slika','Picture groups'),g_say=('Slika {0} od {1}','Picture {0} of {1}'))
+T.update(g_full=('ملء الشاشة','Full screen'),g_groups=('مجموعات الصور','Picture groups'),g_say=('الصورة {0} من {1}','Picture {0} of {1}'))
 CH=[(k,None if k in 'ABC' else 'c_'+k,x) for k,x in GALLERY];TAB='(min-width:600px) and (orientation:portrait) '
 Z={12:f'(min-width:900px) 10vw, {TAB}27vw, 31vw',6:f'(min-width:900px) 20vw, {TAB}36vw, 31vw',3:f'(min-width:900px) 22vw, {TAB}36vw, 31vw'}   # how wide a small picture is shown; TAB = upright tablet
 # opens the right group before the first paint when the address names one (gallery.html#b or #b/country-2-front)
@@ -18,7 +18,7 @@ def gallery(l):
         sets+=f'<section class="g-set{" on" if i==0 else ""}" id="{k.lower()}" data-k="{k}" data-n="{len(x)}"{house}><h2>{ti(k,t)}</h2><div class="g-tray" data-set>{pics}</div></section>'
     big=f'<div class="g-l"><img src="{f0}420.webp" alt="" width="2560" height="1440"><img src="{f0}1440.webp" srcset="{f0}800.webp 800w, {f0}1440.webp 1440w, {f0}2560.webp 2560w" sizes="(min-width:900px) 72vw, 100vw" width="2560" height="1440" alt="{c0}" fetchpriority="high"></div>'
     exp='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500V4h5.500M14.500 4H20v5.500M20 14.500V20h-5.500M9.500 20H4v-5.500"/></svg>'
-    return head(l,f"{T['gallery_h'][l.i]} | Ilijaš",C.DESC['gallery'][l.i],('galerija.html','gallery.html'),'gallery','gal')+f'''
+    return head(l,f"{T['gallery_h'][l.i]} | {l('map_us')}",C.DESC['gallery'][l.i],l.gal(),'gallery','gal')+f'''
 <div class="g-head">{here()}<h1>{l('gallery_h')}</h1><nav class="g-tabs" aria-label="{l('g_groups')}"><div class="sw">{tabs}</div></nav></div>
 <div class="g-room" id="room" data-k="air" data-say="{l('g_say')}"><div class="g-in">
 <a class="g-stage" href="{f0}2560.webp"><span class="g-pic">{big}</span></a>
