@@ -1,0 +1,50 @@
+/* ---- "Which one is yours?": the estate, one window for two views. --L: 1 close view, 0 overview; numbers and pictures follow it together */
+@property --L{syntax:"<number>";inherits:true;initial-value:1}
+.f-homes{--ar:1.7778;--h:var(--hw);--o:var(--ow);--L:var(--Lw);display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem;padding:1.5rem var(--pad) 1.6rem;background:var(--stone-g);--w:min(100%,calc((100svh - var(--bar) - 9.4rem)*var(--ar)/var(--h)))}
+.f-head{display:flex;align-items:end;justify-content:space-between;gap:.5rem 2.4rem;width:max(var(--w),min(100%,60rem));margin-inline:auto}.f-head h2{line-height:1}.f-head>div:first-child{display:grid;gap:.45rem}.f-head .sw{flex:none;max-width:calc(100% + 1.6rem)}html:not(.js) .f-fil{display:none}.f-fil b{font-weight:500;opacity:.75}
+.f-box{position:relative;width:var(--w);min-width:min(100%,26rem);margin-inline:auto}.f-view{position:relative;aspect-ratio:calc(var(--ar)/var(--h));overflow:hidden;border-radius:var(--r);background:var(--mw) center/cover;transition:--L .6s cubic-bezier(.45,.05,.2,1);isolation:isolate}
+.f-pan{position:absolute;inset:0;direction:ltr;overflow:hidden}.f-frame{position:absolute;inset:0;transform-origin:0 0;transition:opacity .2s}.f-homes.swap .f-frame{opacity:0}
+.f-pic,.f-more{position:absolute;left:0;top:0;width:100%;height:calc(100%/var(--h));translate:0 calc(var(--o)*-100%);object-fit:cover;max-width:none}.f-pic img{width:100%;height:100%;object-fit:cover}
+/* the camera seems to rise or sink a little while one view melts into the other */
+.f-low{scale:calc(1.05 - .05*var(--L))}.f-high{scale:calc(1 + .05*var(--L))}
+.f-svg,.f-hi{position:absolute;inset:0;width:100%;height:100%}.f-svg{display:none}.f-svg polygon{fill:transparent;cursor:pointer;pointer-events:all}
+/* the chosen plot: its garden and house in full light, everything else a little darker, a fine warm line on the ground (3_finder.js draws it) */
+.f-hi{pointer-events:none;overflow:visible}.f-hi g{opacity:0;transition:opacity .18s}.f-hi.on g{opacity:1}.f-hi .f-lit{fill:rgb(27,23,5);fill-opacity:0;mix-blend-mode:color-dodge;transition:fill-opacity .18s}.f-hi.on .f-lit{fill-opacity:1}
+.f-svg[data-k=low_wide],.f-hi+.f-svg[data-k=wide]{display:block}
+.f-homes[data-show] .f-svg{display:none}.f-homes[data-show=low_wide] [data-k=low_wide],.f-homes[data-show=wide] [data-k=wide],.f-homes[data-show=low_up] [data-k=low_up],.f-homes[data-show=up] [data-k=up]{display:block}
+.f-pins{position:absolute;inset:0;pointer-events:none}
+.f-pin{--x0:var(--wx0);--x1:var(--wx1);--y0:var(--wy0);--y1:var(--wy1);position:absolute;left:calc(1%*(var(--L)*var(--x0) + (1 - var(--L))*var(--x1)));top:calc(1%*(var(--L)*var(--y0) + (1 - var(--L))*var(--y1)));pointer-events:auto;--st:.75rem;translate:-50% calc(-100% - var(--st) + .15rem);text-decoration:none;transition:opacity .3s}
+.f-pin::before{content:"";position:absolute;inset:-.5rem}.f-pin::after{content:"";position:absolute;left:50%;top:calc(100% - 1px);width:2px;height:var(--st);margin-left:-1px;border-radius:0 0 2px 2px;background:var(--cream);box-shadow:0 0 2px var(--pine-950)}
+.f-pin b{position:relative;display:grid;place-items:center;min-width:1.95rem;height:1.95rem;border-radius:99px;background:var(--cream);color:var(--pine-900);font:650 1rem/1 var(--sans);font-variant-numeric:lining-nums;box-shadow:0 2px 8px var(--sh);transition:scale .35s var(--out),background .25s,color .25s}
+.f-pin:is(.on,:focus-visible){z-index:3}.f-pin:is(.on,:focus-visible) b{scale:1.25;background:var(--pine-800);color:var(--cream)}@media(hover:hover){.f-pin:hover{z-index:3}.f-pin:hover b{scale:1.25;background:var(--pine-800);color:var(--cream)}}.f-pin:focus-visible{outline:0}.f-pin:focus-visible b{outline:3px solid var(--copper-l);outline-offset:2px}
+.f-pin.off{opacity:.38}
+.f-tip{position:absolute;z-index:4;left:0;top:0;pointer-events:none;padding:.5rem .85rem;border-radius:var(--r2);background:var(--cream);color:var(--ink);font:600 .95rem/1.25 var(--sans);white-space:nowrap;box-shadow:0 4px 18px var(--sh);opacity:0;transition:opacity .2s}.f-tip.on{opacity:1}@media(hover:none){.f-tip{display:none}}
+/* close view or overview */
+.f-sw{position:absolute;z-index:3;display:flex;gap:.2rem;padding:.25rem;border-radius:calc(var(--rb) + .25rem);background:var(--pine-800);box-shadow:0 3px 14px var(--sh)}.f-sw button{min-height:2.75rem;padding:0 1rem;border-radius:var(--rb);color:var(--cream);font:600 1rem/1 var(--sans);white-space:nowrap;transition:background .3s,color .3s}.f-sw [aria-pressed=true]{background:var(--cream);color:var(--ink)}.f-sw :focus-visible{outline-offset:2px}@media(hover:hover){.f-sw [aria-pressed=false]:hover{background:var(--pine-700)}}
+.f-tr{right:.8rem;top:.8rem}.f-tl{left:.8rem;top:.8rem}.f-br{right:.8rem;bottom:.8rem}.f-bl{left:.8rem;bottom:.8rem}
+.f-nos{display:none}
+.no{display:grid;place-items:center;min-width:2.75rem;height:2.75rem;border-radius:99px;background:var(--cream);color:var(--ink);font:600 1.05rem/1 var(--sans);font-variant-numeric:lining-nums;text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--hair);transition:background .25s,color .25s,opacity .3s}.no:is(.on,[aria-current]){background:var(--pine-800);color:var(--cream)}.no.off{opacity:.4}@media(hover:hover){.no:hover{background:var(--pine-800);color:var(--cream)}}
+.n-nos{display:flex;flex-wrap:wrap;gap:.45rem}
+/* on the way to a house: the rest goes quiet, the picture comes closer (3_finder.js) and flows into the page of the house */
+.f-homes.go :is(.f-tip,.f-sw,.f-pin){opacity:0;transition:opacity .15s}.f-homes.go .f-view{view-transition-name:house}
+@media(max-width:899px){.f-head{flex-direction:column;align-items:stretch;width:100%}}
+@media(max-width:599px) and (orientation:portrait){.f-homes{--ar:.8;--h:var(--hu);--o:var(--ou);--L:0;--w:100vw;gap:.7rem;padding-block:1rem}.f-head{gap:.3rem}.f-head p{display:none}.f-box{min-width:0;margin-inline:calc(50% - var(--w)/2)}.f-view{background-image:var(--mu);border-radius:0}
+.f-homes .f-svg:is([data-k=low_wide],[data-k=wide]){display:none}.f-svg[data-k=up]{display:block}.f-pin{--x0:var(--ux0);--x1:var(--ux1);--y0:var(--uy0);--y1:var(--uy1)}.f-pin b{min-width:1.8rem;height:1.8rem;font-size:.95rem}
+.f-sw button{padding:0 .7rem;font-size:.95rem}@media(max-width:350px){.f-sw button{padding:0 .5rem;font-size:.86rem}}
+/* phones: the switch stands under the picture, so it never covers a number. The close view is wider than the screen and moves sideways with a finger */
+.f-sw{position:static;width:min(100% - 2*var(--pad),24rem);margin:.75rem auto 0;box-shadow:none}.f-sw button{flex:1}
+.f-homes[data-show=low_wide] .f-pan{overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none}.f-pan::-webkit-scrollbar{display:none}
+.f-homes[data-show=low_wide] .f-frame{--h:var(--hw);--o:var(--ow);right:auto;width:calc(var(--w)*var(--hu)/.8/var(--hw)*1.7778)}.f-homes[data-show=low_wide] .f-pic{opacity:0}
+.f-homes[data-show=low_wide] .f-svg[data-k=low_wide]{display:block}.f-homes[data-show=low_wide] .f-pin{--x0:var(--wx0);--y0:var(--wy0)}
+.f-nos{display:block;margin-inline:calc(var(--pad)*-1);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.f-nos::-webkit-scrollbar{display:none}.f-nos ul{flex-wrap:nowrap;width:max-content;padding:2px var(--pad)}}
+@media(min-width:600px),(orientation:landscape){.f-now{display:none}}
+@media(max-height:560px) and (orientation:landscape){.f-homes{--w:min(100%,calc((100svh - var(--bar) - 1.6rem)*var(--ar)/var(--h)));padding-block:.8rem}}
+/* phones held sideways: heading, filters and picture share the page margin */
+@media(max-width:940px) and (max-height:560px) and (orientation:landscape){.f-homes{--w:100%}}
+/* from the estate into the house, and from house to house */
+::view-transition-group(house){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.6,.1,1)}::view-transition-image-pair(house){overflow:hidden}::view-transition-old(house),::view-transition-new(house){height:100%;width:100%;object-fit:cover}
+::view-transition-old(house){animation:n-out .3s both}::view-transition-new(house){animation:n-in .6s cubic-bezier(.2,.7,.2,1) both}@keyframes n-out{to{opacity:0}}@keyframes n-in{from{opacity:0;scale:1.07}45%{opacity:1}}
+/* browsers without that: a quick fade, never white */
+.n-enter main{animation:n-fade .3s both}@keyframes n-fade{from{opacity:0}}
+/* small pictures on tablets and phones held sideways: smaller numbers, so that none touches the edge */
+@media(min-width:600px) and (max-width:899px),(min-width:600px) and (max-height:560px){.f-pin{--st:.5rem}.f-pin b{min-width:1.7rem;height:1.7rem;font-size:.92rem}}

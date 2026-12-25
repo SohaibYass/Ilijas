@@ -1,4 +1,4 @@
 {
   "_help": "Contact details and web address. Change here, then run build.py. public:false keeps search engines away.",
-  "company": "Al Assadi Group", "phone": "+90 535 463 87 52", "whatsapp": "+90 535 463 87 52", "email": "info@alassadi-group.com", "domain": "", "public": false
+  "company": "Al Assadi Group", "phone": "+90 535 463 87 52", "whatsapp": "+90 535 463 87 52", "email": "info@alassadi-group.com", "domain": "https://ilijas-homes.netlify.app", "public": false
 }

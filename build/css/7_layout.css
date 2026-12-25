@@ -1,0 +1,51 @@
+/* small corrections after measuring every page, last in the file */
+@media(min-width:900px) and (min-height:700px){.r-far{width:min(100% - var(--pad),22rem)}}
+[dir=rtl] .h-name{gap:clamp(.9rem,1.6vw,1.6rem)}
+@media(max-width:479px){html:not([dir=rtl]) .nav-b,.top .lang[hreflang=ar]{padding:0 .4rem}}
+@media(max-width:389px){html:not([dir=rtl]) .nav-b,.top .lang[hreflang=ar]{padding:0 .3rem}}
+@media(max-width:399px){.h-tabs{--sx:.65rem}.h-tabs>*{font-size:.9rem}}
+@media(max-width:389px){.ct-h{gap:.35rem}.ct-h button{font-size:.82rem;padding-inline:.1rem}.r-credit{padding-top:1.2rem}}
+@media(max-width:599px){.r-credit{column-gap:.6rem}.r-strip a:nth-child(2) span{padding-inline-start:var(--pad)}}
+@media(min-width:900px){.ct-w{inset-inline-end:var(--pad)}}
+.foot-l a{min-width:0;padding-inline:.5rem;margin-inline:-.5rem;justify-self:start}
+.lost-in h1{text-wrap:balance}
+/* larger areas for the finger, nothing visible moves */
+.brand{position:relative}.brand::before{content:"";position:absolute;left:50%;top:50%;width:100%;min-width:2.75rem;height:2.75rem;translate:-50% -50%}
+.r-credit a{display:inline-block;padding-block:.6rem;margin-block:-.6rem}
+/* under the open menu (1_core.js) */
+.nav-x{display:none;position:fixed;inset:0;z-index:59}.nav-x.on{display:block}
+/* the language button is a full finger wide */
+@media(max-width:699px){.top .lang{min-width:2.75rem}}
+/* narrowest phones: distances in two even lines */
+@media(max-width:359px){.r-far{column-gap:.9rem}.r-far button{font-size:.88rem;line-height:1.3;padding-block:.35rem}}
+/* the texts of the flight */
+/* the words stand still: the old ones are gone before the new ones come, never two on top of each other */
+.js .t-say,.js .t-open{transition:opacity .12s linear,visibility 0s .12s;will-change:opacity}.js :is(.t-say,.t-open).in{transition:opacity .4s ease-out .14s,visibility 0s}.js .t-veil{transition:opacity .4s}
+/* the numbers on the narrowest phones */
+@media(max-width:374px) and (orientation:portrait){.f-homes{--w:100vw}.f-pin b{min-width:1.6rem;height:1.6rem;font-size:.88rem}.f-pin{--st:.55rem}}
+/* phones: swiping a picture past its end never leaves the page */
+@media(max-width:899px){html,body{overscroll-behavior-x:none}}
+/* a tapped plot is shown by its light, not by a box around it; the keyboard mark stays */
+.f-svg a{-webkit-tap-highlight-color:transparent}.f-svg a:focus:not(:focus-visible),.f-homes.go .f-svg a{outline:none}
+/* second round, measured on the 14:59 build */
+/* 1 Arabic bar on phones: the 1.75rem logo took the space beside the first button */
+@media(max-width:699px){[dir=rtl] .brand{font-size:1.4rem}}
+@media(max-width:389px){[dir=rtl] .brand{font-size:1.28rem}}
+/* 2 estate picture on phones: always the full width, no 9 px strips left and right on short screens */
+@media(max-width:599px) and (orientation:portrait){.f-homes{--w:100vw}}
+/* 3 phones held sideways: heading, filters and picture on one line with the page margin */
+@media(max-width:940px) and (max-height:560px) and (orientation:landscape){.f-homes{--w:100%}}
+/* 4 low laptop windows: heading row and picture always share both edges */
+@media(min-width:941px){.f-head{width:max(var(--w),min(100%,57rem))}.f-view{min-width:min(100%,57rem)}}
+/* 6 Arabic FAQ title: two short words on one line */
+@media(min-width:900px){[dir=rtl] .r-faq h2{max-width:none}}
+/* 7 Arabic opening title: Cairo looks larger, one step smaller like all other Arabic titles */
+[dir=rtl]:not(.big-text) .t-open h1{font-size:min(clamp(2.4rem,4.1vw,4.1rem),13.5vh)}
+/* 8 message line: no single word on the last line */
+.ct-q{text-wrap:balance}
+/* 9 Arabic footer links, 600-899 px and sideways: 8 px between two links read as one */
+@media(min-width:600px) and (max-width:899px){[dir=rtl] .foot-l{gap:0 1.6rem}}
+/* 10 distances and footer line: no single word on the second line */
+.r-far button>*,.foot p{text-wrap:balance}
+/* short upright phones: closer together, so the row of numbers stands on the first screen too */
+@media(max-width:599px) and (max-height:720px) and (orientation:portrait){.f-homes{padding-block:.35rem .3rem;gap:.35rem}.f-head{gap:0}.f-head h2{font-size:1.6rem}.f-sw{margin-top:.35rem;padding:.15rem}}
